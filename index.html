@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fandly | 스트리머 성장 사전 예약</title>
+    <meta
+      name="description"
+      content="좋아하는 스트리머를 직접 성장 시키고 보상까지 받으세요. Fandly 사전 예약에 참여하세요."
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero" aria-labelledby="hero-title">
+        <img class="hero-visual" src="assets/hero-fandly.png" alt="팬들이 스트리머 성장 활동과 보상에 참여하는 일러스트">
+        <div class="hero-overlay"></div>
+
+        <header class="site-header">
+          <a class="brand" href="#top" aria-label="Fandly 홈">
+            <span class="brand-mark">F</span>
+            <span>Fandly</span>
+          </a>
+          <a class="header-action" href="#reservation">사전 예약</a>
+        </header>
+
+        <div class="hero-content" id="top">
+          <div class="hero-copy">
+            <p class="eyebrow">Creator growth reward platform</p>
+            <h1 id="hero-title">좋아하는 스트리머를 직접 성장 시키고 보상까지 받으세요</h1>
+            <p class="hero-subcopy">
+              하이라이트 클립 제작부터 홍보 활동까지, 팬의 참여가 스트리머의 성장으로 이어지고
+              기여도는 보상 기회로 돌아옵니다.
+            </p>
+            <div class="hero-actions" aria-label="주요 이동">
+              <a class="primary-button" href="#reservation">사전 예약하기</a>
+              <a
+                class="discord-button"
+                href="https://discord.gg/cSJ3Mzm93"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img src="assets/discord-icon.png" alt="" aria-hidden="true">
+                <span>디스코드 채널에서 사전 참여해보기</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="feature-band" id="features" aria-label="Fandly 주요 혜택">
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-icon">01</span>
+            <h2>하이라이트 클립 제작 및 홍보 활동 참여</h2>
+            <p>팬이 직접 성장 미션에 참여해 스트리머의 발견 가능성을 넓힙니다.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon">02</span>
+            <h2>스트리머 성장에 기여한 만큼 보상 획득</h2>
+            <p>활동 결과와 기여도를 기반으로 보상 기회가 쌓이는 구조를 제공합니다.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon">03</span>
+            <h2>현금, 기프티콘, 굿즈 등 다양한 보상 획득 기회</h2>
+            <p>팬 활동이 더 즐거워지도록 실용적인 리워드 경험을 준비합니다.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="reservation-section" id="reservation" aria-labelledby="reservation-title">
+        <div class="reservation-copy">
+          <p class="eyebrow">Pre-registration</p>
+          <h2 id="reservation-title">Fandly 사전 예약</h2>
+          <p>
+            이메일과 응원하고 싶은 스트리머 정보를 남겨주세요. 출시 소식과 초기 참여 기회를
+            가장 먼저 안내해드립니다.
+          </p>
+        </div>
+
+        <form class="reservation-form" id="reservationForm" novalidate>
+          <label for="email">이메일</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+
+          <label for="streamerChannel">가장 성장 시키고 싶은 스트리머 채널명</label>
+          <input id="streamerChannel" name="streamerChannel" type="text" placeholder="예: 스트리머 채널명" autocomplete="off" required>
+
+          <fieldset class="platform-field">
+            <legend>스트리머의 소속 채널</legend>
+            <div class="platform-options">
+              <label class="platform-option">
+                <input type="checkbox" name="streamerPlatforms" value="유튜브">
+                <span>유튜브</span>
+              </label>
+              <label class="platform-option">
+                <input type="checkbox" name="streamerPlatforms" value="치지직">
+                <span>치지직</span>
+              </label>
+              <label class="platform-option">
+                <input type="checkbox" name="streamerPlatforms" value="SOOP">
+                <span>SOOP</span>
+              </label>
+              <label class="platform-option">
+                <input id="platformOther" type="checkbox" name="streamerPlatforms" value="기타">
+                <span id="platformOtherLabel">기타</span>
+              </label>
+            </div>
+            <div class="platform-other-field" id="platformOtherField" hidden>
+              <label for="platformOtherText">기타 채널명</label>
+              <input id="platformOtherText" type="text" placeholder="예: 트위치, 인스타그램">
+            </div>
+          </fieldset>
+
+          <label class="consent">
+            <input id="consent" name="consent" type="checkbox" required>
+            <span>사전 예약 안내를 위한 이메일 수집 및 이용에 동의합니다.</span>
+          </label>
+
+          <button class="submit-button" type="submit">사전 예약 완료</button>
+          <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
